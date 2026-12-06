@@ -7,6 +7,7 @@
   <style>
     :root {
       --primary: #7c3aed;
+      --primary-dark: #5b21b6;
       --primary-hover: #6d28d9;
       --primary-light: #f3e8ff;
       --bg: #f8fafc;
@@ -41,29 +42,90 @@
       margin: 0 auto;
     }
 
-    .header-card {
-      background: var(--card-bg);
-      border-radius: 14px;
-      padding: 20px 24px;
-      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
-      border: 1px solid var(--border);
+    .hero-header {
+      background: linear-gradient(135deg, #6d28d9 0%, #8b5cf6 55%, #7c3aed 100%);
+      border-radius: 18px;
+      padding: 22px 24px;
+      box-shadow: 0 10px 25px rgba(109, 40, 217, 0.22);
+      color: #ffffff;
       margin-bottom: 18px;
+    }
+
+    .hero-top {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
       gap: 16px;
+      margin-bottom: 18px;
     }
 
-    .brand h1 {
-      font-size: 1.35rem;
-      color: var(--primary);
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .logo-frame {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: rgba(15, 23, 42, 0.85);
+      border: 2px solid rgba(255, 255, 255, 0.75);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    }
+
+    .logo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .logo-fallback {
+      color: #ffffff;
+      font-size: 1.45rem;
       font-weight: 700;
     }
 
-    .brand p {
+    .brand-title {
+      font-size: 1.45rem;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+      color: #ffffff;
+    }
+
+    .brand-subtitle {
+      font-size: 0.92rem;
+      color: rgba(255, 255, 255, 0.9);
+      margin-top: 2px;
+    }
+
+    .teacher-badge {
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      backdrop-filter: blur(6px);
+      color: #ffffff;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-weight: 600;
       font-size: 0.9rem;
-      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .hero-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(255, 255, 255, 0.2);
     }
 
     .lesson-selector-wrap {
@@ -71,24 +133,26 @@
       align-items: center;
       gap: 10px;
       flex-wrap: wrap;
+      flex: 1;
     }
 
     .lesson-selector-wrap label {
       font-weight: 600;
       font-size: 0.95rem;
-      color: var(--text-main);
+      color: #ffffff;
     }
 
     select#lessonSelect {
       padding: 10px 14px;
       border-radius: 10px;
-      border: 1.5px solid var(--primary);
-      background-color: #fff;
+      border: 1.5px solid rgba(255, 255, 255, 0.4);
+      background-color: #ffffff;
       font-size: 0.95rem;
       font-weight: 600;
       color: var(--text-main);
       cursor: pointer;
       min-width: 240px;
+      max-width: 100%;
       outline: none;
     }
 
@@ -123,8 +187,8 @@
 
     .progress-track {
       width: 100%;
-      height: 10px;
-      background-color: #e2e8f0;
+      height: 11px;
+      background-color: #ede9fe;
       border-radius: 999px;
       overflow: hidden;
     }
@@ -132,7 +196,7 @@
     .progress-fill {
       height: 100%;
       width: 0%;
-      background-color: var(--primary);
+      background: linear-gradient(90deg, #7c3aed 0%, #9333ea 100%);
       border-radius: 999px;
       transition: width 0.35s ease;
     }
@@ -163,7 +227,7 @@
       width: 32px;
       height: 32px;
       border-radius: 50%;
-      background-color: var(--primary);
+      background: linear-gradient(135deg, #6d28d9 0%, #8b5cf6 100%);
       color: #fff;
       font-weight: 700;
       font-size: 0.9rem;
@@ -291,16 +355,35 @@
 <body>
 
 <div class="container">
-  <div class="header-card">
-    <div class="brand">
-      <h1>Mr. Mahmoud Abolsaad | Math Cafe</h1>
-      <p>Middle 2 — Interactive Question Bank</p>
+  <header class="hero-header">
+    <div class="hero-top">
+      <div class="brand-group">
+        <div class="logo-frame">
+          <!-- LOGO_SRC_HERE: Upload your logo image to the repo root as logo.png -->
+          <img
+            id="cafeLogo"
+            src="logo.png"
+            alt="Math Cafe Logo"
+            onload="document.getElementById('logoFallback').style.display='none'"
+            onerror="this.style.display='none'; document.getElementById('logoFallback').style.display='block'"
+          />
+          <span id="logoFallback" class="logo-fallback" style="display:none;">☕</span>
+        </div>
+        <div>
+          <div class="brand-title" id="headerTitle">Math Cafe — Lesson 2-1</div>
+          <div class="brand-subtitle" id="headerSubtitle">Factorizing by Taking Out the Greatest Common Factor</div>
+        </div>
+      </div>
+      <div class="teacher-badge">Mr. Mahmoud Abolsaad</div>
     </div>
-    <div class="lesson-selector-wrap">
-      <label for="lessonSelect">Choose Lesson:</label>
-      <select id="lessonSelect"></select>
+
+    <div class="hero-controls">
+      <div class="lesson-selector-wrap">
+        <label for="lessonSelect">Choose Lesson:</label>
+        <select id="lessonSelect"></select>
+      </div>
     </div>
-  </div>
+  </header>
 
   <div class="progress-card">
     <div class="progress-header">
@@ -319,6 +402,7 @@
   const LESSONS_DATA = {
     "1-1": {
       title: "Lesson 1-1: Real Numbers",
+      subtitle: "Sets of Numbers, Ordering, and Equations in ℝ",
       questions: [
         {
           id: "U1_L1_1",
@@ -457,6 +541,7 @@
     },
     "1-2": {
       title: "Lesson 1-2: Intervals",
+      subtitle: "Interval Notation and Operations on Intervals in ℝ",
       questions: [
         {
           id: "U1_L2_1",
@@ -550,6 +635,7 @@
     },
     "1-3": {
       title: "Lesson 1-3: Operations on Real Numbers",
+      subtitle: "Simplifying Radicals, Conjugates, and Algebraic Expressions",
       questions: [
         {
           id: "U1_L3_1",
@@ -619,6 +705,7 @@
     },
     "1-4": {
       title: "Lesson 1-4: Laws of Exponents",
+      subtitle: "Integer Exponents and Exponential Equations",
       questions: [
         {
           id: "U1_L4_1",
@@ -637,429 +724,4 @@
           steps: "(√2)^(3 + 5 - 6) = (√2)² = 2"
         },
         {
-          id: "U1_L4_3",
-          prompt: "Find the value in the simplest form:",
-          expr: "(2√5)⁻²",
-          ans: "1/20",
-          options: ["1/20", "20", "1/10", "-20"],
-          steps: "1 / (2√5)² = 1 / (4 × 5) = 1/20"
-        },
-        {
-          id: "U1_L4_4",
-          prompt: "Find the value in the simplest form:",
-          expr: "(3ˣ⁺¹ × 9ˣ) / 27ˣ",
-          ans: "3",
-          options: ["3", "9", "3ˣ", "1"],
-          steps: "(3ˣ⁺¹ × 3²ˣ) / 3³ˣ = 3^(3x + 1 - 3x) = 3¹ = 3"
-        },
-        {
-          id: "U1_L4_5",
-          prompt: "Find the value of x if:",
-          expr: "(√5)ˣ = 25",
-          ans: "x = 4",
-          options: ["x = 4", "x = 2", "x = 5", "x = 1/4"],
-          steps: "25 = 5² = (√5)⁴ → x = 4"
-        },
-        {
-          id: "U1_L4_6",
-          prompt: "Find the value of x if:",
-          expr: "(3/2)ˣ⁻¹ = 8/27",
-          ans: "x = -2",
-          options: ["x = -2", "x = 4", "x = 2", "x = -3"],
-          steps: "8/27 = (2/3)³ = (3/2)⁻³ → x - 1 = -3 → x = -2"
-        }
-      ]
-    },
-    "1-5": {
-      title: "Lesson 1-5: Scientific Notation",
-      questions: [
-        {
-          id: "U1_L5_1",
-          prompt: "Write in scientific notation (a × 10ⁿ):",
-          expr: "45,000,000",
-          ans: "4.5 × 10⁷",
-          options: ["4.5 × 10⁷", "45 × 10⁶", "4.5 × 10⁶", "0.45 × 10⁸"],
-          steps: "Move decimal 7 places to the left → 4.5 × 10⁷"
-        },
-        {
-          id: "U1_L5_2",
-          prompt: "Write in scientific notation (a × 10ⁿ):",
-          expr: "0.0000032",
-          ans: "3.2 × 10⁻⁶",
-          options: ["3.2 × 10⁻⁶", "3.2 × 10⁶", "32 × 10⁻⁷", "3.2 × 10⁻⁵"],
-          steps: "Move decimal 6 places to the right → 3.2 × 10⁻⁶"
-        },
-        {
-          id: "U1_L5_3",
-          prompt: "Write in scientific notation (a × 10ⁿ):",
-          expr: "680 × 10⁴",
-          ans: "6.8 × 10⁶",
-          options: ["6.8 × 10⁶", "6.8 × 10²", "6.8 × 10⁵", "68 × 10⁵"],
-          steps: "6.8 × 10² × 10⁴ = 6.8 × 10⁶"
-        },
-        {
-          id: "U1_L5_4",
-          prompt: "Find the result in scientific notation:",
-          expr: "(4.2 × 10⁵) × (2 × 10³)",
-          ans: "8.4 × 10⁸",
-          options: ["8.4 × 10⁸", "8.4 × 10¹⁵", "6.2 × 10⁸", "8.4 × 10²"],
-          steps: "(4.2 × 2) × 10^(5 + 3) = 8.4 × 10⁸"
-        },
-        {
-          id: "U1_L5_5",
-          prompt: "Find the result in scientific notation:",
-          expr: "(6.4 × 10⁷) ÷ (8 × 10²)",
-          ans: "8 × 10⁴",
-          options: ["8 × 10⁴", "0.8 × 10⁵", "8 × 10⁵", "8 × 10⁹"],
-          steps: "(6.4 ÷ 8) × 10^(7 - 2) = 0.8 × 10⁵ = 8 × 10⁴"
-        }
-      ]
-    },
-    "U1_Assess": {
-      title: "Unit 1 Assessment",
-      questions: [
-        {
-          id: "U1_A_1",
-          prompt: "Choose the correct answer: The multiplicative inverse of √2 / 6 in simplest form is:",
-          expr: "Multiplicative inverse of √2 / 6",
-          ans: "3√2",
-          options: ["3√2", "6√2", "√2 / 3", "-√2 / 6"],
-          steps: "6 / √2 = (6√2) / 2 = 3√2"
-        },
-        {
-          id: "U1_A_2",
-          prompt: "Choose the correct answer:",
-          expr: "[2, 5] - {2, 5}",
-          ans: "]2, 5[",
-          options: ["]2, 5[", "[2, 5]", "∅", "{3, 4}"],
-          steps: "Removing the two endpoints 2 and 5 leaves the open interval ]2, 5["
-        },
-        {
-          id: "U1_A_3",
-          prompt: "Choose the correct answer: The irrational number located between 2 and 3 is:",
-          expr: "Irrational number in ]2, 3[",
-          ans: "√7",
-          options: ["√7", "√3", "√10", "2.5"],
-          steps: "2 = √4 and 3 = √9. Among the choices, √7 lies between √4 and √9."
-        },
-        {
-          id: "U1_A_4",
-          prompt: "If x = 2 / (√5 - √3) and y = √5 - √3, prove that x and y are conjugates and find:",
-          expr: "x² + y²",
-          ans: "16",
-          options: ["16", "14", "8", "32"],
-          steps: "x = 2(√5 + √3)/(5 - 3) = √5 + √3.\nx + y = 2√5, xy = 5 - 3 = 2.\nx² + y² = (x + y)² - 2xy = (2√5)² - 2(2) = 20 - 4 = 16"
-        }
-      ]
-    },
-    "2-1": {
-      title: "Lesson 2-1: Factorizing by Taking Out the G.C.F.",
-      questions: [
-        {
-          id: "U2_L1_1",
-          prompt: "Factorize by taking out the greatest common factor:",
-          expr: "8x² - 16",
-          ans: "8(x² - 2)",
-          options: ["8(x² - 2)", "8x(x - 2)", "4(2x² - 4)", "8(x² - 16)"],
-          steps: "G.C.F. of 8x² and 16 is 8 → 8(x² - 2)"
-        },
-        {
-          id: "U2_L1_2",
-          prompt: "Factorize by taking out the greatest common factor:",
-          expr: "15x²y² - 30xy³",
-          ans: "15xy²(x - 2y)",
-          options: ["15xy²(x - 2y)", "15xy(x - 2y²)", "5xy²(3x - 6y)", "15x²y²(1 - 2y)"],
-          steps: "G.C.F. is 15xy² → 15xy²(x - 2y)"
-        },
-        {
-          id: "U2_L1_3",
-          prompt: "Factorize by taking out the greatest common factor:",
-          expr: "12a³b² + 18a²b³ - 6ab",
-          ans: "6ab(2a²b + 3ab² - 1)",
-          options: [
-            "6ab(2a²b + 3ab² - 1)",
-            "6ab(2a²b + 3ab²)",
-            "6a²b²(2a + 3b - 1)",
-            "3ab(4a²b + 6ab² - 2)"
-          ],
-          steps: "G.C.F. is 6ab. Dividing each term by 6ab gives 6ab(2a²b + 3ab² - 1)"
-        },
-        {
-          id: "U2_L1_4",
-          prompt: "Factorize completely:",
-          expr: "3x(a + b) - 5y(a + b)",
-          ans: "(a + b)(3x - 5y)",
-          options: [
-            "(a + b)(3x - 5y)",
-            "(a + b)(3x + 5y)",
-            "(a - b)(3x - 5y)",
-            "15xy(a + b)"
-          ],
-          steps: "Taking (a + b) as a common binomial factor → (a + b)(3x - 5y)"
-        },
-        {
-          id: "U2_L1_5",
-          prompt: "Use factorization to find the value easily:",
-          expr: "45 × 68 + 45 × 32",
-          ans: "4500",
-          options: ["4500", "450", "9000", "3060"],
-          steps: "45(68 + 32) = 45 × 100 = 4500"
-        }
-      ]
-    },
-    "2-2": {
-      title: "Lesson 2-2: Factorizing Quadratic Trinomials (x² + bx + c)",
-      questions: [
-        {
-          id: "U2_L2_1",
-          prompt: "Factorize each of the following:",
-          expr: "x² + 7x + 12",
-          ans: "(x + 3)(x + 4)",
-          options: ["(x + 3)(x + 4)", "(x + 2)(x + 6)", "(x - 3)(x - 4)", "(x + 1)(x + 12)"],
-          steps: "Find two numbers whose product is 12 and sum is 7: 3 and 4 → (x + 3)(x + 4)"
-        },
-        {
-          id: "U2_L2_2",
-          prompt: "Factorize each of the following:",
-          expr: "x² - 9x + 20",
-          ans: "(x - 4)(x - 5)",
-          options: ["(x - 4)(x - 5)", "(x + 4)(x + 5)", "(x - 2)(x - 10)", "(x - 1)(x - 20)"],
-          steps: "Product = +20, Sum = -9 → -4 and -5 → (x - 4)(x - 5)"
-        },
-        {
-          id: "U2_L2_3",
-          prompt: "Factorize each of the following:",
-          expr: "x² + 2x - 15",
-          ans: "(x + 5)(x - 3)",
-          options: ["(x + 5)(x - 3)", "(x - 5)(x + 3)", "(x + 15)(x - 1)", "(x - 5)(x - 3)"],
-          steps: "Product = -15, Sum = +2 → +5 and -3 → (x + 5)(x - 3)"
-        },
-        {
-          id: "U2_L2_4",
-          prompt: "Factorize each of the following:",
-          expr: "x² - 5xy - 14y²",
-          ans: "(x - 7y)(x + 2y)",
-          options: ["(x - 7y)(x + 2y)", "(x + 7y)(x - 2y)", "(x - 7)(x + 2)", "(x - 14y)(x + y)"],
-          steps: "Product = -14, Sum = -5 → -7 and +2 → (x - 7y)(x + 2y)"
-        },
-        {
-          id: "U2_L2_5",
-          prompt: "Factorize completely (take out G.C.F. first):",
-          expr: "2x² - 10x - 28",
-          ans: "2(x - 7)(x + 2)",
-          options: ["2(x - 7)(x + 2)", "(2x - 14)(x + 2)", "2(x + 7)(x - 2)", "2(x - 4)(x - 7)"],
-          steps: "2(x² - 5x - 14) = 2(x - 7)(x + 2)"
-        }
-      ]
-    },
-    "2-3": {
-      title: "Lesson 2-3: Factorizing Quadratic Trinomials (ax² + bx + c)",
-      questions: [
-        {
-          id: "U2_L3_1",
-          prompt: "Factorize each of the following:",
-          expr: "2x² + 7x + 3",
-          ans: "(2x + 1)(x + 3)",
-          options: ["(2x + 1)(x + 3)", "(2x + 3)(x + 1)", "(2x - 1)(x - 3)", "(x + 2)(x + 3)"],
-          steps: "2x(x) = 2x², 1(3) = 3, inner + outer = x + 6x = 7x → (2x + 1)(x + 3)"
-        },
-        {
-          id: "U2_L3_2",
-          prompt: "Factorize each of the following:",
-          expr: "3x² - 10x + 8",
-          ans: "(3x - 4)(x - 2)",
-          options: ["(3x - 4)(x - 2)", "(3x - 2)(x - 4)", "(3x + 4)(x + 2)", "(3x - 8)(x - 1)"],
-          steps: "3x(x) = 3x², (-4)(-2) = +8, inner + outer = -4x - 6x = -10x → (3x - 4)(x - 2)"
-        },
-        {
-          id: "U2_L3_3",
-          prompt: "Factorize each of the following:",
-          expr: "5x² - 7x - 6",
-          ans: "(5x + 3)(x - 2)",
-          options: ["(5x + 3)(x - 2)", "(5x - 3)(x + 2)", "(5x - 2)(x + 3)", "(5x + 6)(x - 1)"],
-          steps: "5x(x) = 5x², (+3)(-2) = -6, inner + outer = 3x - 10x = -7x → (5x + 3)(x - 2)"
-        },
-        {
-          id: "U2_L3_4",
-          prompt: "Factorize each of the following:",
-          expr: "6x² + x - 12",
-          ans: "(3x - 4)(2x + 3)",
-          options: ["(3x - 4)(2x + 3)", "(3x + 4)(2x - 3)", "(6x - 4)(x + 3)", "(3x - 3)(2x + 4)"],
-          steps: "(3x)(2x) = 6x², (-4)(+3) = -12, inner + outer = -8x + 9x = +x → (3x - 4)(2x + 3)"
-        }
-      ]
-    },
-    "2-4": {
-      title: "Lesson 2-4: Perfect Square Trinomials & Difference of Two Squares",
-      questions: [
-        {
-          id: "U2_L4_1",
-          prompt: "Factorize the perfect square trinomial:",
-          expr: "x² + 10x + 25",
-          ans: "(x + 5)²",
-          options: ["(x + 5)²", "(x - 5)²", "(x + 5)(x - 5)", "(x + 25)²"],
-          steps: "First term = x², last term = 5², middle = 2(x)(5) = 10x → (x + 5)²"
-        },
-        {
-          id: "U2_L4_2",
-          prompt: "Factorize the perfect square trinomial:",
-          expr: "4x² - 12x + 9",
-          ans: "(2x - 3)²",
-          options: ["(2x - 3)²", "(2x + 3)²", "(2x - 3)(2x + 3)", "(4x - 3)²"],
-          steps: "First term = (2x)², last term = 3², middle = -2(2x)(3) = -12x → (2x - 3)²"
-        },
-        {
-          id: "U2_L4_3",
-          prompt: "Factorize the difference of two squares:",
-          expr: "x² - 49",
-          ans: "(x - 7)(x + 7)",
-          options: ["(x - 7)(x + 7)", "(x - 7)²", "(x + 7)²", "(x - 49)(x + 1)"],
-          steps: "x² - 7² = (x - 7)(x + 7)"
-        },
-        {
-          id: "U2_L4_4",
-          prompt: "Factorize the difference of two squares:",
-          expr: "25a² - 16b²",
-          ans: "(5a - 4b)(5a + 4b)",
-          options: ["(5a - 4b)(5a + 4b)", "(5a - 4b)²", "(25a - 16b)(a + b)", "(5a - 8b)(5a + 2b)"],
-          steps: "(5a)² - (4b)² = (5a - 4b)(5a + 4b)"
-        },
-        {
-          id: "U2_L4_5",
-          prompt: "Factorize completely:",
-          expr: "3x² - 75",
-          ans: "3(x - 5)(x + 5)",
-          options: ["3(x - 5)(x + 5)", "3(x - 5)²", "(3x - 15)(x + 5)", "3(x² - 25)"],
-          steps: "Take G.C.F. 3: 3(x² - 25) = 3(x - 5)(x + 5)"
-        },
-        {
-          id: "U2_L4_6",
-          prompt: "Find the value using factorization:",
-          expr: "(77)² - (23)²",
-          ans: "5400",
-          options: ["5400", "2916", "54", "10000"],
-          steps: "(77 - 23)(77 + 23) = 54 × 100 = 5400"
-        }
-      ]
-    }
-  };
-
-  const lessonSelect = document.getElementById("lessonSelect");
-  const questionsContainer = document.getElementById("questionsContainer");
-  const progressText = document.getElementById("progressText");
-  const progressPercent = document.getElementById("progressPercent");
-  const progressFill = document.getElementById("progressFill");
-
-  let solvedSet = new Set();
-  let currentLessonKey = "2-1";
-
-  function initLessonDropdown() {
-    Object.keys(LESSONS_DATA).forEach((key) => {
-      const opt = document.createElement("option");
-      opt.value = key;
-      opt.textContent = LESSONS_DATA[key].title;
-      if (key === currentLessonKey) opt.selected = true;
-      lessonSelect.appendChild(opt);
-    });
-
-    lessonSelect.addEventListener("change", (e) => {
-      currentLessonKey = e.target.value;
-      renderLesson(currentLessonKey);
-    });
-  }
-
-  function shuffleArray(arr) {
-    const copy = [...arr];
-    for (let i = copy.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [copy[i], copy[j]] = [copy[j], copy[i]];
-    }
-    return copy;
-  }
-
-  function updateProgress(total) {
-    const solvedCount = solvedSet.size;
-    const pct = total === 0 ? 0 : Math.round((solvedCount / total) * 100);
-    progressText.textContent = `Completed Correctly: ${solvedCount} / ${total}`;
-    progressPercent.textContent = `${pct}%`;
-    progressFill.style.width = `${pct}%`;
-  }
-
-  function renderLesson(lessonKey) {
-    const lesson = LESSONS_DATA[lessonKey];
-    solvedSet.clear();
-    questionsContainer.innerHTML = "";
-    updateProgress(lesson.questions.length);
-
-    lesson.questions.forEach((q, idx) => {
-      const card = document.createElement("div");
-      card.className = "question-card";
-      card.id = `card-${idx}`;
-
-      const shuffledOptions = shuffleArray(q.options);
-      const optionsHtml = shuffledOptions
-        .map((opt) => `<option value="${opt.replace(/"/g, "&quot;")}">${opt}</option>`)
-        .join("");
-
-      card.innerHTML = `
-        <div class="q-header">
-          <div class="q-badge">${idx + 1}</div>
-          <div class="q-title">${q.prompt}</div>
-        </div>
-        <div class="math-box">${q.expr}</div>
-        <select class="answer-select" id="select-${idx}">
-          <option value="" disabled selected>-- Select your answer --</option>
-          ${optionsHtml}
-        </select>
-        <div class="btn-group">
-          <button class="btn btn-check" onclick="checkAnswer(${idx})">Check</button>
-          <button class="btn btn-solution" onclick="toggleSolution(${idx})">Solution</button>
-        </div>
-        <div class="feedback-box" id="feedback-${idx}"></div>
-        <div class="solution-box" id="solution-${idx}"><strong>Steps:</strong>\n${q.steps}</div>
-      `;
-
-      questionsContainer.appendChild(card);
-    });
-  }
-
-  window.checkAnswer = function (idx) {
-    const lesson = LESSONS_DATA[currentLessonKey];
-    const q = lesson.questions[idx];
-    const selectEl = document.getElementById(`select-${idx}`);
-    const feedbackEl = document.getElementById(`feedback-${idx}`);
-    const cardEl = document.getElementById(`card-${idx}`);
-
-    const userAns = selectEl.value;
-    if (!userAns) {
-      feedbackEl.className = "feedback-box wrong";
-      feedbackEl.textContent = "Please select an answer first.";
-      return;
-    }
-
-    if (userAns === q.ans) {
-      feedbackEl.className = "feedback-box correct";
-      feedbackEl.textContent = "Correct! Well done.";
-      cardEl.classList.add("solved");
-      solvedSet.add(idx);
-    } else {
-      feedbackEl.className = "feedback-box wrong";
-      feedbackEl.textContent = "Incorrect. Try again or click Solution.";
-      cardEl.classList.remove("solved");
-      solvedSet.delete(idx);
-    }
-
-    updateProgress(lesson.questions.length);
-  };
-
-  window.toggleSolution = function (idx) {
-    const solEl = document.getElementById(`solution-${idx}`);
-    solEl.classList.toggle("visible");
-  };
-
-  initLessonDropdown();
-  renderLesson(currentLessonKey);
-</script>
-
-</body>
-</html>
+          id: "U1_L
