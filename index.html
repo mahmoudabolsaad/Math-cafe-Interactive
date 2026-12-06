@@ -89,7 +89,7 @@
 
     .logo-fallback {
       color: #ffffff;
-      font-size: 1.45rem;
+      font-size: 1.15rem;
       font-weight: 700;
     }
 
@@ -109,7 +109,6 @@
     .teacher-badge {
       background: rgba(255, 255, 255, 0.16);
       border: 1px solid rgba(255, 255, 255, 0.35);
-      backdrop-filter: blur(6px);
       color: #ffffff;
       padding: 8px 16px;
       border-radius: 999px;
@@ -359,7 +358,6 @@
     <div class="hero-top">
       <div class="brand-group">
         <div class="logo-frame">
-          <!-- LOGO_SRC_HERE: Upload your logo image to the repo root as logo.png -->
           <img
             id="cafeLogo"
             src="logo.png"
@@ -367,7 +365,7 @@
             onload="document.getElementById('logoFallback').style.display='none'"
             onerror="this.style.display='none'; document.getElementById('logoFallback').style.display='block'"
           />
-          <span id="logoFallback" class="logo-fallback" style="display:none;">☕</span>
+          <span id="logoFallback" class="logo-fallback">MC</span>
         </div>
         <div>
           <div class="brand-title" id="headerTitle">Math Cafe — Lesson 2-1</div>
@@ -402,218 +400,218 @@
   const LESSONS_DATA = {
     "1-1": {
       title: "Lesson 1-1: Real Numbers",
-      subtitle: "Sets of Numbers, Ordering, and Equations in ℝ",
+      subtitle: "Sets of Numbers, Ordering, and Equations in R",
       questions: [
         {
           id: "U1_L1_1",
-          prompt: "Determine the set(s) to which each number belongs (ℕ, ℤ, ℚ, ℚ', ℝ):",
+          prompt: "Determine the set(s) to which each number belongs (N, Z, Q, Q', R):",
           expr: "-7",
-          ans: "ℤ , ℚ , ℝ",
-          options: ["ℤ , ℚ , ℝ", "ℕ , ℤ , ℚ , ℝ", "ℚ' , ℝ", "ℕ , ℝ"],
-          steps: "-7 is a negative integer, rational, and real number → ℤ , ℚ , ℝ"
+          ans: "Z , Q , R",
+          options: ["Z , Q , R", "N , Z , Q , R", "Q' , R", "N , R"],
+          steps: "-7 is a negative integer, rational, and real number -> Z , Q , R"
         },
         {
           id: "U1_L1_2",
           prompt: "Determine the set(s) to which each number belongs:",
-          expr: "√10",
-          ans: "ℚ' , ℝ",
-          options: ["ℚ' , ℝ", "ℚ , ℝ", "ℤ , ℚ , ℝ", "ℕ , ℝ"],
-          steps: "10 is not a perfect square, so √10 is irrational and real → ℚ' , ℝ"
+          expr: "sqrt(10)",
+          ans: "Q' , R",
+          options: ["Q' , R", "Q , R", "Z , Q , R", "N , R"],
+          steps: "10 is not a perfect square, so sqrt(10) is irrational and real -> Q' , R"
         },
         {
           id: "U1_L1_3",
           prompt: "Determine the set(s) to which each number belongs:",
           expr: "0",
-          ans: "ℕ , ℤ , ℚ , ℝ",
-          options: ["ℕ , ℤ , ℚ , ℝ", "ℤ , ℚ , ℝ", "ℚ' , ℝ", "ℚ , ℝ"],
-          steps: "0 is a natural, integer, rational, and real number → ℕ , ℤ , ℚ , ℝ"
+          ans: "N , Z , Q , R",
+          options: ["N , Z , Q , R", "Z , Q , R", "Q' , R", "Q , R"],
+          steps: "0 is a natural, integer, rational, and real number -> N , Z , Q , R"
         },
         {
           id: "U1_L1_4",
           prompt: "Determine the set(s) to which each number belongs:",
-          expr: "∛(-27)",
-          ans: "ℤ , ℚ , ℝ",
-          options: ["ℤ , ℚ , ℝ", "ℚ' , ℝ", "ℕ , ℤ , ℚ , ℝ", "ℚ , ℝ"],
-          steps: "∛(-27) = -3, which belongs to ℤ , ℚ , ℝ"
+          expr: "cbrt(-27)",
+          ans: "Z , Q , R",
+          options: ["Z , Q , R", "Q' , R", "N , Z , Q , R", "Q , R"],
+          steps: "cbrt(-27) = -3, which belongs to Z , Q , R"
         },
         {
           id: "U1_L1_5",
           prompt: "Determine the set(s) to which each number belongs:",
-          expr: "π",
-          ans: "ℚ' , ℝ",
-          options: ["ℚ' , ℝ", "ℚ , ℝ", "ℤ , ℚ , ℝ", "ℕ , ℚ , ℝ"],
-          steps: "π is a non-terminating, non-repeating decimal → ℚ' , ℝ"
+          expr: "pi",
+          ans: "Q' , R",
+          options: ["Q' , R", "Q , R", "Z , Q , R", "N , Q , R"],
+          steps: "pi is a non-terminating, non-repeating decimal -> Q' , R"
         },
         {
           id: "U1_L1_6",
           prompt: "Determine the set(s) to which each number belongs:",
-          expr: "√(25/36)",
-          ans: "ℚ , ℝ",
-          options: ["ℚ , ℝ", "ℚ' , ℝ", "ℤ , ℚ , ℝ", "ℕ , ℤ , ℚ , ℝ"],
-          steps: "√(25/36) = 5/6, which is rational and real → ℚ , ℝ"
+          expr: "sqrt(25 / 36)",
+          ans: "Q , R",
+          options: ["Q , R", "Q' , R", "Z , Q , R", "N , Z , Q , R"],
+          steps: "sqrt(25 / 36) = 5 / 6, which is rational and real -> Q , R"
         },
         {
           id: "U1_L1_7",
           prompt: "Write the suitable sign (<, > or =):",
-          expr: "√5  [ ? ]  2",
+          expr: "sqrt(5)  [ ? ]  2",
           ans: ">",
           options: [">", "<", "="],
-          steps: "2 = √4, and √5 > √4 → >"
+          steps: "2 = sqrt(4), and sqrt(5) > sqrt(4) -> >"
         },
         {
           id: "U1_L1_8",
           prompt: "Write the suitable sign (<, > or =):",
-          expr: "∛24  [ ? ]  3",
+          expr: "cbrt(24)  [ ? ]  3",
           ans: "<",
           options: ["<", ">", "="],
-          steps: "3 = ∛27, and ∛24 < ∛27 → <"
+          steps: "3 = cbrt(27), and cbrt(24) < cbrt(27) -> <"
         },
         {
           id: "U1_L1_9",
           prompt: "Write the suitable sign (<, > or =):",
-          expr: "-√7  [ ? ]  -2.6",
+          expr: "-sqrt(7)  [ ? ]  -2.6",
           ans: "<",
           options: ["<", ">", "="],
-          steps: "(-2.6)² = 6.76, so -2.6 = -√6.76. Since √7 > √6.76, -√7 < -2.6"
+          steps: "(-2.6)^2 = 6.76, so -2.6 = -sqrt(6.76). Since sqrt(7) > sqrt(6.76), -sqrt(7) < -2.6"
         },
         {
           id: "U1_L1_10",
-          prompt: "Find the value of x (x ∈ ℤ) such that:",
-          expr: "x < √13 < x + 1",
+          prompt: "Find the value of x (x in Z) such that:",
+          expr: "x < sqrt(13) < x + 1",
           ans: "x = 3",
           options: ["x = 3", "x = 4", "x = 2", "x = 12"],
-          steps: "9 < 13 < 16 → 3 < √13 < 4 → x = 3"
+          steps: "9 < 13 < 16 -> 3 < sqrt(13) < 4 -> x = 3"
         },
         {
           id: "U1_L1_11",
-          prompt: "Find the value of x (x ∈ ℤ) such that:",
-          expr: "x < ∛50 < x + 1",
+          prompt: "Find the value of x (x in Z) such that:",
+          expr: "x < cbrt(50) < x + 1",
           ans: "x = 3",
           options: ["x = 3", "x = 4", "x = 7", "x = 2"],
-          steps: "27 < 50 < 64 → 3 < ∛50 < 4 → x = 3"
+          steps: "27 < 50 < 64 -> 3 < cbrt(50) < 4 -> x = 3"
         },
         {
           id: "U1_L1_12",
           prompt: "Arrange the following numbers in ascending order:",
-          expr: "√27 , -√45 , √20 , 6 , 0 , -√32",
-          ans: "-√45 , -√32 , 0 , √20 , √27 , 6",
+          expr: "sqrt(27) , -sqrt(45) , sqrt(20) , 6 , 0 , -sqrt(32)",
+          ans: "-sqrt(45) , -sqrt(32) , 0 , sqrt(20) , sqrt(27) , 6",
           options: [
-            "-√45 , -√32 , 0 , √20 , √27 , 6",
-            "-√32 , -√45 , 0 , √20 , √27 , 6",
-            "-√45 , -√32 , 0 , 6 , √20 , √27",
-            "0 , -√32 , -√45 , √20 , √27 , 6"
+            "-sqrt(45) , -sqrt(32) , 0 , sqrt(20) , sqrt(27) , 6",
+            "-sqrt(32) , -sqrt(45) , 0 , sqrt(20) , sqrt(27) , 6",
+            "-sqrt(45) , -sqrt(32) , 0 , 6 , sqrt(20) , sqrt(27)",
+            "0 , -sqrt(32) , -sqrt(45) , sqrt(20) , sqrt(27) , 6"
           ],
-          steps: "6 = √36. Negative numbers: -√45 < -√32. Positive: √20 < √27 < √36."
+          steps: "6 = sqrt(36). Negative numbers: -sqrt(45) < -sqrt(32). Positive: sqrt(20) < sqrt(27) < sqrt(36)."
         },
         {
           id: "U1_L1_13",
-          prompt: "Find the solution set in ℝ:",
-          expr: "2x² + 6 = 4",
-          ans: "∅",
-          options: ["∅", "{1, -1}", "{0}", "{√2, -√2}"],
-          steps: "2x² = -2 → x² = -1 (No real square root for a negative number) → S.S. = ∅"
+          prompt: "Find the solution set in R:",
+          expr: "2x^2 + 6 = 4",
+          ans: "empty set",
+          options: ["empty set", "{1, -1}", "{0}", "{sqrt(2), -sqrt(2)}"],
+          steps: "2x^2 = -2 -> x^2 = -1 (No real square root for a negative number) -> S.S. = empty set"
         },
         {
           id: "U1_L1_14",
-          prompt: "Find the solution set in ℝ:",
-          expr: "(1/2)x³ - 4 = 0",
+          prompt: "Find the solution set in R:",
+          expr: "(1/2)x^3 - 4 = 0",
           ans: "{2}",
           options: ["{2}", "{2, -2}", "{8}", "{-2}"],
-          steps: "(1/2)x³ = 4 → x³ = 8 → x = ∛8 = 2 → S.S. = {2}"
+          steps: "(1/2)x^3 = 4 -> x^3 = 8 -> x = cbrt(8) = 2 -> S.S. = {2}"
         },
         {
           id: "U1_L1_15",
-          prompt: "Find the solution set in ℝ:",
-          expr: "(x - 1)² = 4",
+          prompt: "Find the solution set in R:",
+          expr: "(x - 1)^2 = 4",
           ans: "{3, -1}",
           options: ["{3, -1}", "{3}", "{5, -3}", "{2, -2}"],
-          steps: "x - 1 = ±2 → x = 3 or x = -1 → S.S. = {3, -1}"
+          steps: "x - 1 = +-2 -> x = 3 or x = -1 -> S.S. = {3, -1}"
         },
         {
           id: "U1_L1_16",
           prompt: "Application:",
-          expr: "A cube has a volume of 125 cm³. Find the area of one of its faces.",
-          ans: "25 cm²",
-          options: ["25 cm²", "5 cm²", "150 cm²", "12.5 cm²"],
-          steps: "Edge length l = ∛125 = 5 cm → Area of one face = 5² = 25 cm²"
+          expr: "A cube has a volume of 125 cm^3. Find the area of one of its faces.",
+          ans: "25 cm^2",
+          options: ["25 cm^2", "5 cm^2", "150 cm^2", "12.5 cm^2"],
+          steps: "Edge length l = cbrt(125) = 5 cm -> Area of one face = 5^2 = 25 cm^2"
         }
       ]
     },
     "1-2": {
       title: "Lesson 1-2: Intervals",
-      subtitle: "Interval Notation and Operations on Intervals in ℝ",
+      subtitle: "Interval Notation and Operations on Intervals in R",
       questions: [
         {
           id: "U1_L2_1",
           prompt: "Write using the interval notation:",
-          expr: "{x : x ∈ ℝ , -1 ≤ x ≤ 3}",
+          expr: "{x : x in R , -1 <= x <= 3}",
           ans: "[-1, 3]",
           options: ["[-1, 3]", "]-1, 3[", "[-1, 3[", "]-1, 3]"],
-          steps: "Both endpoints are included (≤) → closed interval [-1, 3]"
+          steps: "Both endpoints are included (<=) -> closed interval [-1, 3]"
         },
         {
           id: "U1_L2_2",
           prompt: "Write using the interval notation:",
-          expr: "{x : x ∈ ℝ , -2 ≤ x < 5}",
+          expr: "{x : x in R , -2 <= x < 5}",
           ans: "[-2, 5[",
           options: ["[-2, 5[", "]-2, 5]", "[-2, 5]", "]-2, 5["],
-          steps: "-2 is included, 5 is excluded → half-open interval [-2, 5["
+          steps: "-2 is included, 5 is excluded -> half-open interval [-2, 5["
         },
         {
           id: "U1_L2_3",
           prompt: "Write using the interval notation:",
-          expr: "{x : x ∈ ℝ , x > -3}",
-          ans: "]-3, ∞[",
-          options: ["]-3, ∞[", "[-3, ∞[", "]-∞, -3[", "]-∞, -3]"],
-          steps: "Greater than -3 (open at -3) to infinity → ]-3, ∞["
+          expr: "{x : x in R , x > -3}",
+          ans: "]-3, infinity[",
+          options: ["]-3, infinity[", "[-3, infinity[", "]-infinity, -3[", "]-infinity, -3]"],
+          steps: "Greater than -3 (open at -3) to infinity -> ]-3, infinity["
         },
         {
           id: "U1_L2_4",
           prompt: "Write using the interval notation:",
-          expr: "{x : x ∈ ℝ , x ≤ 1}",
-          ans: "]-∞, 1]",
-          options: ["]-∞, 1]", "]-∞, 1[", "[1, ∞[", "]-1, ∞["],
-          steps: "Less than or equal to 1 → ]-∞, 1]"
+          expr: "{x : x in R , x <= 1}",
+          ans: "]-infinity, 1]",
+          options: ["]-infinity, 1]", "]-infinity, 1[", "[1, infinity[", "]-1, infinity["],
+          steps: "Less than or equal to 1 -> ]-infinity, 1]"
         },
         {
           id: "U1_L2_5",
-          prompt: "Complete using ∈ or ∉:",
+          prompt: "Complete using belongs or does not belong:",
           expr: "0  [ ? ]  [-3, 2]",
-          ans: "∈",
-          options: ["∈", "∉"],
-          steps: "0 lies between -3 and 2 → ∈"
+          ans: "belongs",
+          options: ["belongs", "does not belong"],
+          steps: "0 lies between -3 and 2 -> belongs"
         },
         {
           id: "U1_L2_6",
-          prompt: "Complete using ∈ or ∉:",
+          prompt: "Complete using belongs or does not belong:",
           expr: "3  [ ? ]  [-1, 3[",
-          ans: "∉",
-          options: ["∉", "∈"],
-          steps: "The bracket at 3 is open [, so 3 is not included → ∉"
+          ans: "does not belong",
+          options: ["does not belong", "belongs"],
+          steps: "The bracket at 3 is open [, so 3 is not included -> does not belong"
         },
         {
           id: "U1_L2_7",
-          prompt: "Complete using ∈ or ∉:",
-          expr: "√8  [ ? ]  [2, 3]",
-          ans: "∈",
-          options: ["∈", "∉"],
-          steps: "2 = √4 and 3 = √9. Since √4 < √8 < √9 → ∈"
+          prompt: "Complete using belongs or does not belong:",
+          expr: "sqrt(8)  [ ? ]  [2, 3]",
+          ans: "belongs",
+          options: ["belongs", "does not belong"],
+          steps: "2 = sqrt(4) and 3 = sqrt(9). Since sqrt(4) < sqrt(8) < sqrt(9) -> belongs"
         },
         {
           id: "U1_L2_8",
           prompt: "If X = [-2, 3] and Y = [1, 5[, find:",
-          expr: "X ∩ Y",
+          expr: "X intersection Y",
           ans: "[1, 3]",
           options: ["[1, 3]", "[-2, 5[", "[-2, 1[", "]3, 5["],
-          steps: "Common elements between [-2, 3] and [1, 5[ → [1, 3]"
+          steps: "Common elements between [-2, 3] and [1, 5[ -> [1, 3]"
         },
         {
           id: "U1_L2_9",
           prompt: "If X = [-2, 3] and Y = [1, 5[, find:",
-          expr: "X ∪ Y",
+          expr: "X union Y",
           ans: "[-2, 5[",
           options: ["[-2, 5[", "[1, 3]", "[-2, 5]", "]-2, 5["],
-          steps: "Combining both intervals from smallest to largest → [-2, 5["
+          steps: "Combining both intervals from smallest to largest -> [-2, 5["
         },
         {
           id: "U1_L2_10",
@@ -621,15 +619,15 @@
           expr: "X - Y",
           ans: "[-2, 1[",
           options: ["[-2, 1[", "[-2, 1]", "]3, 5[", "[3, 5["],
-          steps: "Elements in X that are not in Y (1 is in Y so it becomes open) → [-2, 1["
+          steps: "Elements in X that are not in Y (1 is in Y so it becomes open) -> [-2, 1["
         },
         {
           id: "U1_L2_11",
           prompt: "If X = [-2, 3] and Y = [1, 5[, find:",
           expr: "Y'",
-          ans: "]-∞, 1[ ∪ [5, ∞[",
-          options: ["]-∞, 1[ ∪ [5, ∞[", "]-∞, 1] ∪ ]5, ∞[", "]-∞, 1[ ∪ ]5, ∞[", "[-2, 1["],
-          steps: "Complement of [1, 5[ in ℝ reverses both brackets → ]-∞, 1[ ∪ [5, ∞["
+          ans: "]-infinity, 1[ union [5, infinity[",
+          options: ["]-infinity, 1[ union [5, infinity[", "]-infinity, 1] union ]5, infinity[", "]-infinity, 1[ union ]5, infinity[", "[-2, 1["],
+          steps: "Complement of [1, 5[ in R reverses both brackets -> ]-infinity, 1[ union [5, infinity["
         }
       ]
     },
@@ -640,66 +638,66 @@
         {
           id: "U1_L3_1",
           prompt: "Find the result in the simplest form:",
-          expr: "2√5 + 3√5 - √5",
-          ans: "4√5",
-          options: ["4√5", "5√5", "6√5", "4√15"],
-          steps: "(2 + 3 - 1)√5 = 4√5"
+          expr: "2sqrt(5) + 3sqrt(5) - sqrt(5)",
+          ans: "4sqrt(5)",
+          options: ["4sqrt(5)", "5sqrt(5)", "6sqrt(5)", "4sqrt(15)"],
+          steps: "(2 + 3 - 1)sqrt(5) = 4sqrt(5)"
         },
         {
           id: "U1_L3_2",
           prompt: "Find the result in the simplest form:",
-          expr: "√18 + √50 - √8",
-          ans: "6√2",
-          options: ["6√2", "8√2", "10√2", "√60"],
-          steps: "3√2 + 5√2 - 2√2 = (3 + 5 - 2)√2 = 6√2"
+          expr: "sqrt(18) + sqrt(50) - sqrt(8)",
+          ans: "6sqrt(2)",
+          options: ["6sqrt(2)", "8sqrt(2)", "10sqrt(2)", "sqrt(60)"],
+          steps: "3sqrt(2) + 5sqrt(2) - 2sqrt(2) = (3 + 5 - 2)sqrt(2) = 6sqrt(2)"
         },
         {
           id: "U1_L3_3",
           prompt: "Find the result in the simplest form:",
-          expr: "∛16 + ∛54 - 2∛2",
-          ans: "3∛2",
-          options: ["3∛2", "5∛2", "7∛2", "3√2"],
-          steps: "2∛2 + 3∛2 - 2∛2 = 3∛2"
+          expr: "cbrt(16) + cbrt(54) - 2cbrt(2)",
+          ans: "3cbrt(2)",
+          options: ["3cbrt(2)", "5cbrt(2)", "7cbrt(2)", "3sqrt(2)"],
+          steps: "2cbrt(2) + 3cbrt(2) - 2cbrt(2) = 3cbrt(2)"
         },
         {
           id: "U1_L3_4",
           prompt: "Find the result in the simplest form:",
-          expr: "(√7 - √3)(√7 + √3)",
+          expr: "(sqrt(7) - sqrt(3))(sqrt(7) + sqrt(3))",
           ans: "4",
-          options: ["4", "10", "√4", "40"],
-          steps: "Difference of two squares: (√7)² - (√3)² = 7 - 3 = 4"
+          options: ["4", "10", "sqrt(4)", "40"],
+          steps: "Difference of two squares: (sqrt(7))^2 - (sqrt(3))^2 = 7 - 3 = 4"
         },
         {
           id: "U1_L3_5",
           prompt: "Find the result in the simplest form:",
-          expr: "(√5 + 2)²",
-          ans: "9 + 4√5",
-          options: ["9 + 4√5", "9", "7 + 4√5", "9 + 2√5"],
-          steps: "(√5)² + 2(√5)(2) + 2² = 5 + 4√5 + 4 = 9 + 4√5"
+          expr: "(sqrt(5) + 2)^2",
+          ans: "9 + 4sqrt(5)",
+          options: ["9 + 4sqrt(5)", "9", "7 + 4sqrt(5)", "9 + 2sqrt(5)"],
+          steps: "(sqrt(5))^2 + 2(sqrt(5))(2) + 2^2 = 5 + 4sqrt(5) + 4 = 9 + 4sqrt(5)"
         },
         {
           id: "U1_L3_6",
           prompt: "Write with a rational denominator:",
-          expr: "6 / √3",
-          ans: "2√3",
-          options: ["2√3", "6√3", "3√2", "2"],
-          steps: "(6 × √3) / (√3 × √3) = 6√3 / 3 = 2√3"
+          expr: "6 / sqrt(3)",
+          ans: "2sqrt(3)",
+          options: ["2sqrt(3)", "6sqrt(3)", "3sqrt(2)", "2"],
+          steps: "(6 * sqrt(3)) / (sqrt(3) * sqrt(3)) = 6sqrt(3) / 3 = 2sqrt(3)"
         },
         {
           id: "U1_L3_7",
           prompt: "Write with a rational denominator:",
-          expr: "4 / (√5 - 1)",
-          ans: "√5 + 1",
-          options: ["√5 + 1", "√5 - 1", "4(√5 + 1)", "2(√5 + 1)"],
-          steps: "Multiply by conjugate (√5 + 1)/(√5 + 1): 4(√5 + 1) / (5 - 1) = 4(√5 + 1)/4 = √5 + 1"
+          expr: "4 / (sqrt(5) - 1)",
+          ans: "sqrt(5) + 1",
+          options: ["sqrt(5) + 1", "sqrt(5) - 1", "4(sqrt(5) + 1)", "2(sqrt(5) + 1)"],
+          steps: "Multiply by conjugate (sqrt(5) + 1)/(sqrt(5) + 1): 4(sqrt(5) + 1) / (5 - 1) = sqrt(5) + 1"
         },
         {
           id: "U1_L3_8",
-          prompt: "If x = √5 + √2 and y = 3 / (√5 + √2), find:",
-          expr: "x² + 2xy + y²",
+          prompt: "If x = sqrt(5) + sqrt(2) and y = 3 / (sqrt(5) + sqrt(2)), find:",
+          expr: "x^2 + 2xy + y^2",
           ans: "20",
-          options: ["20", "14", "8", "2√5"],
-          steps: "y = 3(√5 - √2)/(5 - 2) = √5 - √2. Note x² + 2xy + y² = (x + y)² = (2√5)² = 20"
+          options: ["20", "14", "8", "2sqrt(5)"],
+          steps: "y = 3(sqrt(5) - sqrt(2))/(5 - 2) = sqrt(5) - sqrt(2). Note x^2 + 2xy + y^2 = (x + y)^2 = (2sqrt(5))^2 = 20"
         }
       ]
     },
@@ -710,18 +708,454 @@
         {
           id: "U1_L4_1",
           prompt: "Find the value in the simplest form:",
-          expr: "(√3)⁴ × (√3)⁻²",
+          expr: "(sqrt(3))^4 * (sqrt(3))^(-2)",
           ans: "3",
-          options: ["3", "9", "1/3", "√3"],
-          steps: "(√3)^(4 + (-2)) = (√3)² = 3"
+          options: ["3", "9", "1/3", "sqrt(3)"],
+          steps: "(sqrt(3))^(4 + (-2)) = (sqrt(3))^2 = 3"
         },
         {
           id: "U1_L4_2",
           prompt: "Find the value in the simplest form:",
-          expr: "((√2)³ × (√2)⁵) / (√2)⁶",
+          expr: "((sqrt(2))^3 * (sqrt(2))^5) / (sqrt(2))^6",
           ans: "2",
-          options: ["2", "4", "√2", "1/2"],
-          steps: "(√2)^(3 + 5 - 6) = (√2)² = 2"
+          options: ["2", "4", "sqrt(2)", "1/2"],
+          steps: "(sqrt(2))^(3 + 5 - 6) = (sqrt(2))^2 = 2"
         },
         {
-          id: "U1_L
+          id: "U1_L4_3",
+          prompt: "Find the value in the simplest form:",
+          expr: "(2sqrt(5))^(-2)",
+          ans: "1/20",
+          options: ["1/20", "20", "1/10", "-20"],
+          steps: "1 / (2sqrt(5))^2 = 1 / (4 * 5) = 1/20"
+        },
+        {
+          id: "U1_L4_4",
+          prompt: "Find the value in the simplest form:",
+          expr: "(3^(x+1) * 9^x) / 27^x",
+          ans: "3",
+          options: ["3", "9", "3^x", "1"],
+          steps: "(3^(x+1) * 3^(2x)) / 3^(3x) = 3^(3x + 1 - 3x) = 3^1 = 3"
+        },
+        {
+          id: "U1_L4_5",
+          prompt: "Find the value of x if:",
+          expr: "(sqrt(5))^x = 25",
+          ans: "x = 4",
+          options: ["x = 4", "x = 2", "x = 5", "x = 1/4"],
+          steps: "25 = 5^2 = (sqrt(5))^4 -> x = 4"
+        },
+        {
+          id: "U1_L4_6",
+          prompt: "Find the value of x if:",
+          expr: "(3/2)^(x-1) = 8/27",
+          ans: "x = -2",
+          options: ["x = -2", "x = 4", "x = 2", "x = -3"],
+          steps: "8/27 = (2/3)^3 = (3/2)^(-3) -> x - 1 = -3 -> x = -2"
+        }
+      ]
+    },
+    "1-5": {
+      title: "Lesson 1-5: Scientific Notation",
+      subtitle: "Standard Form a * 10^n and Operations",
+      questions: [
+        {
+          id: "U1_L5_1",
+          prompt: "Write in scientific notation (a * 10^n):",
+          expr: "45,000,000",
+          ans: "4.5 * 10^7",
+          options: ["4.5 * 10^7", "45 * 10^6", "4.5 * 10^6", "0.45 * 10^8"],
+          steps: "Move decimal 7 places to the left -> 4.5 * 10^7"
+        },
+        {
+          id: "U1_L5_2",
+          prompt: "Write in scientific notation (a * 10^n):",
+          expr: "0.0000032",
+          ans: "3.2 * 10^(-6)",
+          options: ["3.2 * 10^(-6)", "3.2 * 10^6", "32 * 10^(-7)", "3.2 * 10^(-5)"],
+          steps: "Move decimal 6 places to the right -> 3.2 * 10^(-6)"
+        },
+        {
+          id: "U1_L5_3",
+          prompt: "Write in scientific notation (a * 10^n):",
+          expr: "680 * 10^4",
+          ans: "6.8 * 10^6",
+          options: ["6.8 * 10^6", "6.8 * 10^2", "6.8 * 10^5", "68 * 10^5"],
+          steps: "6.8 * 10^2 * 10^4 = 6.8 * 10^6"
+        },
+        {
+          id: "U1_L5_4",
+          prompt: "Find the result in scientific notation:",
+          expr: "(4.2 * 10^5) * (2 * 10^3)",
+          ans: "8.4 * 10^8",
+          options: ["8.4 * 10^8", "8.4 * 10^15", "6.2 * 10^8", "8.4 * 10^2"],
+          steps: "(4.2 * 2) * 10^(5 + 3) = 8.4 * 10^8"
+        },
+        {
+          id: "U1_L5_5",
+          prompt: "Find the result in scientific notation:",
+          expr: "(6.4 * 10^7) / (8 * 10^2)",
+          ans: "8 * 10^4",
+          options: ["8 * 10^4", "0.8 * 10^5", "8 * 10^5", "8 * 10^9"],
+          steps: "(6.4 / 8) * 10^(7 - 2) = 0.8 * 10^5 = 8 * 10^4"
+        }
+      ]
+    },
+    "U1_Assess": {
+      title: "Unit 1 Assessment",
+      subtitle: "Comprehensive Review of Real Numbers & Exponents",
+      questions: [
+        {
+          id: "U1_A_1",
+          prompt: "Choose the correct answer: The multiplicative inverse of sqrt(2) / 6 in simplest form is:",
+          expr: "Multiplicative inverse of sqrt(2) / 6",
+          ans: "3sqrt(2)",
+          options: ["3sqrt(2)", "6sqrt(2)", "sqrt(2) / 3", "-sqrt(2) / 6"],
+          steps: "6 / sqrt(2) = (6sqrt(2)) / 2 = 3sqrt(2)"
+        },
+        {
+          id: "U1_A_2",
+          prompt: "Choose the correct answer:",
+          expr: "[2, 5] - {2, 5}",
+          ans: "]2, 5[",
+          options: ["]2, 5[", "[2, 5]", "empty set", "{3, 4}"],
+          steps: "Removing the two endpoints 2 and 5 leaves the open interval ]2, 5["
+        },
+        {
+          id: "U1_A_3",
+          prompt: "Choose the correct answer: The irrational number located between 2 and 3 is:",
+          expr: "Irrational number in ]2, 3[",
+          ans: "sqrt(7)",
+          options: ["sqrt(7)", "sqrt(3)", "sqrt(10)", "2.5"],
+          steps: "2 = sqrt(4) and 3 = sqrt(9). Among the choices, sqrt(7) lies between sqrt(4) and sqrt(9)."
+        },
+        {
+          id: "U1_A_4",
+          prompt: "If x = 2 / (sqrt(5) - sqrt(3)) and y = sqrt(5) - sqrt(3), prove that x and y are conjugates and find:",
+          expr: "x^2 + y^2",
+          ans: "16",
+          options: ["16", "14", "8", "32"],
+          steps: "x = 2(sqrt(5) + sqrt(3))/(5 - 3) = sqrt(5) + sqrt(3).\nx + y = 2sqrt(5), xy = 5 - 3 = 2.\nx^2 + y^2 = (x + y)^2 - 2xy = (2sqrt(5))^2 - 2(2) = 20 - 4 = 16"
+        }
+      ]
+    },
+    "2-1": {
+      title: "Lesson 2-1: Factorizing by Taking Out the G.C.F.",
+      subtitle: "Factorizing by Taking Out the Greatest Common Factor",
+      questions: [
+        {
+          id: "U2_L1_1",
+          prompt: "Factorize by taking out the greatest common factor:",
+          expr: "8x^2 - 16",
+          ans: "8(x^2 - 2)",
+          options: ["8(x^2 - 2)", "8x(x - 2)", "4(2x^2 - 4)", "8(x^2 - 16)"],
+          steps: "G.C.F. of 8x^2 and 16 is 8 -> 8(x^2 - 2)"
+        },
+        {
+          id: "U2_L1_2",
+          prompt: "Factorize by taking out the greatest common factor:",
+          expr: "15x^2y^2 - 30xy^3",
+          ans: "15xy^2(x - 2y)",
+          options: ["15xy^2(x - 2y)", "15xy(x - 2y^2)", "5xy^2(3x - 6y)", "15x^2y^2(1 - 2y)"],
+          steps: "G.C.F. is 15xy^2 -> 15xy^2(x - 2y)"
+        },
+        {
+          id: "U2_L1_3",
+          prompt: "Factorize by taking out the greatest common factor:",
+          expr: "12a^3b^2 + 18a^2b^3 - 6ab",
+          ans: "6ab(2a^2b + 3ab^2 - 1)",
+          options: [
+            "6ab(2a^2b + 3ab^2 - 1)",
+            "6ab(2a^2b + 3ab^2)",
+            "6a^2b^2(2a + 3b - 1)",
+            "3ab(4a^2b + 6ab^2 - 2)"
+          ],
+          steps: "G.C.F. is 6ab. Dividing each term by 6ab gives 6ab(2a^2b + 3ab^2 - 1)"
+        },
+        {
+          id: "U2_L1_4",
+          prompt: "Factorize completely:",
+          expr: "3x(a + b) - 5y(a + b)",
+          ans: "(a + b)(3x - 5y)",
+          options: [
+            "(a + b)(3x - 5y)",
+            "(a + b)(3x + 5y)",
+            "(a - b)(3x - 5y)",
+            "15xy(a + b)"
+          ],
+          steps: "Taking (a + b) as a common binomial factor -> (a + b)(3x - 5y)"
+        },
+        {
+          id: "U2_L1_5",
+          prompt: "Use factorization to find the value easily:",
+          expr: "45 * 68 + 45 * 32",
+          ans: "4500",
+          options: ["4500", "450", "9000", "3060"],
+          steps: "45(68 + 32) = 45 * 100 = 4500"
+        }
+      ]
+    },
+    "2-2": {
+      title: "Lesson 2-2: Factorizing Quadratic Trinomials (x^2 + bx + c)",
+      subtitle: "Quadratic Trinomials with Leading Coefficient 1",
+      questions: [
+        {
+          id: "U2_L2_1",
+          prompt: "Factorize each of the following:",
+          expr: "x^2 + 7x + 12",
+          ans: "(x + 3)(x + 4)",
+          options: ["(x + 3)(x + 4)", "(x + 2)(x + 6)", "(x - 3)(x - 4)", "(x + 1)(x + 12)"],
+          steps: "Find two numbers whose product is 12 and sum is 7: 3 and 4 -> (x + 3)(x + 4)"
+        },
+        {
+          id: "U2_L2_2",
+          prompt: "Factorize each of the following:",
+          expr: "x^2 - 9x + 20",
+          ans: "(x - 4)(x - 5)",
+          options: ["(x - 4)(x - 5)", "(x + 4)(x + 5)", "(x - 2)(x - 10)", "(x - 1)(x - 20)"],
+          steps: "Product = +20, Sum = -9 -> -4 and -5 -> (x - 4)(x - 5)"
+        },
+        {
+          id: "U2_L2_3",
+          prompt: "Factorize each of the following:",
+          expr: "x^2 + 2x - 15",
+          ans: "(x + 5)(x - 3)",
+          options: ["(x + 5)(x - 3)", "(x - 5)(x + 3)", "(x + 15)(x - 1)", "(x - 5)(x - 3)"],
+          steps: "Product = -15, Sum = +2 -> +5 and -3 -> (x + 5)(x - 3)"
+        },
+        {
+          id: "U2_L2_4",
+          prompt: "Factorize each of the following:",
+          expr: "x^2 - 5xy - 14y^2",
+          ans: "(x - 7y)(x + 2y)",
+          options: ["(x - 7y)(x + 2y)", "(x + 7y)(x - 2y)", "(x - 7)(x + 2)", "(x - 14y)(x + y)"],
+          steps: "Product = -14, Sum = -5 -> -7 and +2 -> (x - 7y)(x + 2y)"
+        },
+        {
+          id: "U2_L2_5",
+          prompt: "Factorize completely (take out G.C.F. first):",
+          expr: "2x^2 - 10x - 28",
+          ans: "2(x - 7)(x + 2)",
+          options: ["2(x - 7)(x + 2)", "(2x - 14)(x + 2)", "2(x + 7)(x - 2)", "2(x - 4)(x - 7)"],
+          steps: "2(x^2 - 5x - 14) = 2(x - 7)(x + 2)"
+        }
+      ]
+    },
+    "2-3": {
+      title: "Lesson 2-3: Factorizing Quadratic Trinomials (ax^2 + bx + c)",
+      subtitle: "Quadratic Trinomials with Leading Coefficient a != 1",
+      questions: [
+        {
+          id: "U2_L3_1",
+          prompt: "Factorize each of the following:",
+          expr: "2x^2 + 7x + 3",
+          ans: "(2x + 1)(x + 3)",
+          options: ["(2x + 1)(x + 3)", "(2x + 3)(x + 1)", "(2x - 1)(x - 3)", "(x + 2)(x + 3)"],
+          steps: "2x(x) = 2x^2, 1(3) = 3, inner + outer = x + 6x = 7x -> (2x + 1)(x + 3)"
+        },
+        {
+          id: "U2_L3_2",
+          prompt: "Factorize each of the following:",
+          expr: "3x^2 - 10x + 8",
+          ans: "(3x - 4)(x - 2)",
+          options: ["(3x - 4)(x - 2)", "(3x - 2)(x - 4)", "(3x + 4)(x + 2)", "(3x - 8)(x - 1)"],
+          steps: "3x(x) = 3x^2, (-4)(-2) = +8, inner + outer = -4x - 6x = -10x -> (3x - 4)(x - 2)"
+        },
+        {
+          id: "U2_L3_3",
+          prompt: "Factorize each of the following:",
+          expr: "5x^2 - 7x - 6",
+          ans: "(5x + 3)(x - 2)",
+          options: ["(5x + 3)(x - 2)", "(5x - 3)(x + 2)", "(5x - 2)(x + 3)", "(5x + 6)(x - 1)"],
+          steps: "5x(x) = 5x^2, (+3)(-2) = -6, inner + outer = 3x - 10x = -7x -> (5x + 3)(x - 2)"
+        },
+        {
+          id: "U2_L3_4",
+          prompt: "Factorize each of the following:",
+          expr: "6x^2 + x - 12",
+          ans: "(3x - 4)(2x + 3)",
+          options: ["(3x - 4)(2x + 3)", "(3x + 4)(2x - 3)", "(6x - 4)(x + 3)", "(3x - 3)(2x + 4)"],
+          steps: "(3x)(2x) = 6x^2, (-4)(+3) = -12, inner + outer = -8x + 9x = +x -> (3x - 4)(2x + 3)"
+        }
+      ]
+    },
+    "2-4": {
+      title: "Lesson 2-4: Perfect Square Trinomials & Difference of Two Squares",
+      subtitle: "Special Factorization Forms and Applications",
+      questions: [
+        {
+          id: "U2_L4_1",
+          prompt: "Factorize the perfect square trinomial:",
+          expr: "x^2 + 10x + 25",
+          ans: "(x + 5)^2",
+          options: ["(x + 5)^2", "(x - 5)^2", "(x + 5)(x - 5)", "(x + 25)^2"],
+          steps: "First term = x^2, last term = 5^2, middle = 2(x)(5) = 10x -> (x + 5)^2"
+        },
+        {
+          id: "U2_L4_2",
+          prompt: "Factorize the perfect square trinomial:",
+          expr: "4x^2 - 12x + 9",
+          ans: "(2x - 3)^2",
+          options: ["(2x - 3)^2", "(2x + 3)^2", "(2x - 3)(2x + 3)", "(4x - 3)^2"],
+          steps: "First term = (2x)^2, last term = 3^2, middle = -2(2x)(3) = -12x -> (2x - 3)^2"
+        },
+        {
+          id: "U2_L4_3",
+          prompt: "Factorize the difference of two squares:",
+          expr: "x^2 - 49",
+          ans: "(x - 7)(x + 7)",
+          options: ["(x - 7)(x + 7)", "(x - 7)^2", "(x + 7)^2", "(x - 49)(x + 1)"],
+          steps: "x^2 - 7^2 = (x - 7)(x + 7)"
+        },
+        {
+          id: "U2_L4_4",
+          prompt: "Factorize the difference of two squares:",
+          expr: "25a^2 - 16b^2",
+          ans: "(5a - 4b)(5a + 4b)",
+          options: ["(5a - 4b)(5a + 4b)", "(5a - 4b)^2", "(25a - 16b)(a + b)", "(5a - 8b)(5a + 2b)"],
+          steps: "(5a)^2 - (4b)^2 = (5a - 4b)(5a + 4b)"
+        },
+        {
+          id: "U2_L4_5",
+          prompt: "Factorize completely:",
+          expr: "3x^2 - 75",
+          ans: "3(x - 5)(x + 5)",
+          options: ["3(x - 5)(x + 5)", "3(x - 5)^2", "(3x - 15)(x + 5)", "3(x^2 - 25)"],
+          steps: "Take G.C.F. 3: 3(x^2 - 25) = 3(x - 5)(x + 5)"
+        },
+        {
+          id: "U2_L4_6",
+          prompt: "Find the value using factorization:",
+          expr: "(77)^2 - (23)^2",
+          ans: "5400",
+          options: ["5400", "2916", "54", "10000"],
+          steps: "(77 - 23)(77 + 23) = 54 * 100 = 5400"
+        }
+      ]
+    }
+  };
+
+  const lessonSelect = document.getElementById("lessonSelect");
+  const headerTitle = document.getElementById("headerTitle");
+  const headerSubtitle = document.getElementById("headerSubtitle");
+  const questionsContainer = document.getElementById("questionsContainer");
+  const progressText = document.getElementById("progressText");
+  const progressPercent = document.getElementById("progressPercent");
+  const progressFill = document.getElementById("progressFill");
+
+  let solvedSet = new Set();
+  let currentLessonKey = "2-1";
+
+  function initLessonDropdown() {
+    lessonSelect.innerHTML = "";
+    Object.keys(LESSONS_DATA).forEach((key) => {
+      const opt = document.createElement("option");
+      opt.value = key;
+      opt.textContent = LESSONS_DATA[key].title;
+      if (key === currentLessonKey) opt.selected = true;
+      lessonSelect.appendChild(opt);
+    });
+
+    lessonSelect.addEventListener("change", (e) => {
+      currentLessonKey = e.target.value;
+      renderLesson(currentLessonKey);
+    });
+  }
+
+  function shuffleArray(arr) {
+    const copy = [...arr];
+    for (let i = copy.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+    return copy;
+  }
+
+  function updateProgress(total) {
+    const solvedCount = solvedSet.size;
+    const pct = total === 0 ? 0 : Math.round((solvedCount / total) * 100);
+    progressText.textContent = "Completed Correctly: " + solvedCount + " / " + total;
+    progressPercent.textContent = pct + "%";
+    progressFill.style.width = pct + "%";
+  }
+
+  function renderLesson(lessonKey) {
+    const lesson = LESSONS_DATA[lessonKey];
+    headerTitle.textContent = "Math Cafe — " + (lessonKey === "U1_Assess" ? "Unit 1 Assessment" : "Lesson " + lessonKey);
+    headerSubtitle.textContent = lesson.subtitle || lesson.title;
+
+    solvedSet.clear();
+    questionsContainer.innerHTML = "";
+    updateProgress(lesson.questions.length);
+
+    lesson.questions.forEach((q, idx) => {
+      const card = document.createElement("div");
+      card.className = "question-card";
+      card.id = "card-" + idx;
+
+      const shuffledOptions = shuffleArray(q.options);
+      const optionsHtml = shuffledOptions
+        .map((opt) => '<option value="' + opt.replace(/"/g, "&quot;") + '">' + opt + "</option>")
+        .join("");
+
+      card.innerHTML =
+        '<div class="q-header">' +
+          '<div class="q-badge">' + (idx + 1) + '</div>' +
+          '<div class="q-title">' + q.prompt + '</div>' +
+        '</div>' +
+        '<div class="math-box">' + q.expr + '</div>' +
+        '<select class="answer-select" id="select-' + idx + '">' +
+          '<option value="" disabled selected>-- Select your answer --</option>' +
+          optionsHtml +
+        '</select>' +
+        '<div class="btn-group">' +
+          '<button class="btn btn-check" onclick="checkAnswer(' + idx + ')">Check</button>' +
+          '<button class="btn btn-solution" onclick="toggleSolution(' + idx + ')">Solution</button>' +
+        '</div>' +
+        '<div class="feedback-box" id="feedback-' + idx + '"></div>' +
+        '<div class="solution-box" id="solution-' + idx + '"><strong>Steps:</strong>\n' + q.steps + '</div>';
+
+      questionsContainer.appendChild(card);
+    });
+  }
+
+  window.checkAnswer = function (idx) {
+    const lesson = LESSONS_DATA[currentLessonKey];
+    const q = lesson.questions[idx];
+    const selectEl = document.getElementById("select-" + idx);
+    const feedbackEl = document.getElementById("feedback-" + idx);
+    const cardEl = document.getElementById("card-" + idx);
+
+    const userAns = selectEl.value;
+    if (!userAns) {
+      feedbackEl.className = "feedback-box wrong";
+      feedbackEl.textContent = "Please select an answer first.";
+      return;
+    }
+
+    if (userAns === q.ans) {
+      feedbackEl.className = "feedback-box correct";
+      feedbackEl.textContent = "Correct! Well done.";
+      cardEl.classList.add("solved");
+      solvedSet.add(idx);
+    } else {
+      feedbackEl.className = "feedback-box wrong";
+      feedbackEl.textContent = "Incorrect. Try again or click Solution.";
+      cardEl.classList.remove("solved");
+      solvedSet.delete(idx);
+    }
+
+    updateProgress(lesson.questions.length);
+  };
+
+  window.toggleSolution = function (idx) {
+    const solEl = document.getElementById("solution-" + idx);
+    solEl.classList.toggle("visible");
+  };
+
+  initLessonDropdown();
+  renderLesson(currentLessonKey);
+</script>
+
+</body>
+</html>
